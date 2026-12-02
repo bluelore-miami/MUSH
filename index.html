@@ -4,52 +4,102 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MUSH WORLD</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
 <style>
-body{margin:0;font-family:Arial;background:#0b0b0f;color:white;text-align:center}
-header{padding:60px 20px}
-h1{font-size:55px;letter-spacing:5px;margin:0}
-h1 span{color:#7b5cff}
-p{color:#aaa;font-size:18px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:20px;max-width:800px;margin:auto}
-.card{background:#15151d;border-radius:20px;overflow:hidden;padding-bottom:20px}
-.card img{width:100%;height:220px;object-fit:cover}
-.card h2{margin:15px 0 5px}
-.card p{font-size:15px;padding:0 15px}
-.btn{display:inline-block;margin-top:10px;background:#7b5cff;color:white;padding:10px 25px;border-radius:20px;text-decoration:none}
-footer{padding:30px;color:#666}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+font-family:'Quicksand',Arial,sans-serif;
+background:#080018;
+background-image:
+radial-gradient(circle at 10% 20%, #7b5cff55 0%, transparent 30%),
+radial-gradient(circle at 90% 10%, #ff5ce155 0%, transparent 30%),
+radial-gradient(circle at 50% 50%, #00e5ff33 0%, transparent 40%),
+radial-gradient(white 1px, transparent 1px),
+radial-gradient(#a78bfa 1px, transparent 1px);
+background-size:100% 100%, 100% 100%, 100% 100%, 80px 80px, 120px 120px;
+color:white;text-align:center;overflow-x:hidden;
+}
+.galaxy{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden}
+.galaxy span{position:absolute;font-size:22px;opacity:.7;animation:float 8s ease-in-out infinite}
+.galaxy span:nth-child(1){top:5%;left:5%;animation-delay:0s}
+.galaxy span:nth-child(2){top:15%;left:85%;font-size:30px;animation-delay:1s}
+.galaxy span:nth-child(3){top:30%;left:10%;font-size:16px;animation-delay:2s}
+.galaxy span:nth-child(4){top:50%;left:92%;animation-delay:.5s}
+.galaxy span:nth-child(5){top:65%;left:5%;font-size:28px;animation-delay:1.5s}
+.galaxy span:nth-child(6){top:80%;left:88%;animation-delay:2.5s}
+.galaxy span:nth-child(7){top:10%;left:45%;font-size:18px;animation-delay:.8s}
+.galaxy span:nth-child(8){top:75%;left:45%;font-size:24px;animation-delay:1.2s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-18px) rotate(5deg)}}
+header{padding:60px 20px;position:relative;z-index:1}
+h1{
+font-family:'Cinzel Decorative',serif;
+font-size:62px;letter-spacing:6px;margin:0;
+background:linear-gradient(90deg,#ff5ce1,#a78bfa,#00e5ff,#7bff8a,#ffd93d,#ff5ce1);
+background-size:300% 100%;
+-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+animation:rainbow 6s linear infinite;
+}
+@keyframes rainbow{0%{background-position:0% 50%}100%{background-position:300% 50%}}
+header p{
+font-size:20px;margin-top:10px;
+color:#e0c6ff;text-shadow:0 0 15px #a78bfa, 0 0 30px #ff5ce1;
+font-style:italic;
+}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:25px;padding:20px;max-width:850px;margin:auto;position:relative;z-index:1}
+.card{background:transparent;border:none;border-radius:0;padding-bottom:20px}
+.card img{width:100%;height:230px;object-fit:cover;border-radius:0;display:block;box-shadow:0 0 30px #7b5cff55}
+.card h2{
+font-family:'Cinzel Decorative',serif;
+font-size:26px;margin:18px 0 8px;letter-spacing:2px;
+background:linear-gradient(90deg,#ff9de2,#a78bfa,#7bffef);
+-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.card:nth-child(2) h2{background:linear-gradient(90deg,#7bff8a,#00e5ff,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.card:nth-child(3) h2{background:linear-gradient(90deg,#ffe066,#ff9de2,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.card:nth-child(4) h2{background:linear-gradient(90deg,#ff6b6b,#a78bfa,#00e5ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.card p{font-size:15px;padding:0 15px;color:#d8cfff;line-height:1.6}
+.btn{display:inline-block;margin-top:12px;background:linear-gradient(90deg,#7b5cff,#ff5ce1);color:white;padding:11px 28px;border-radius:30px;text-decoration:none;font-weight:bold;box-shadow:0 0 20px #ff5ce155}
+footer{padding:30px;color:#a78bfa;position:relative;z-index:1}
+@media(max-width:600px){.grid{grid-template-columns:1fr}h1{font-size:42px}}
 </style>
 </head>
 <body>
+<div class="galaxy">
+<span>🍄</span><span>👻</span><span>✨</span><span>🍄</span><span>👻</span><span>🍄</span><span>🌟</span><span>👻</span>
+<span>🍄</span><span>✨</span><span>👻</span><span>🌙</span>
+</div>
+
 <header>
-<h1>MUSH <span>WORLD</span></h1>
-<p>From my world to yours.</p>
+<h1>MUSH WORLD</h1>
+<p>✨ From my world to yours... Where little ghost shrooms dance in the galaxy ✨</p>
 </header>
+
 <div class="grid">
 <div class="card">
 <img src="IMG_5384.jpeg">
 <h2>BLUE LORE</h2>
-<p>Blue magic mushroom from my world.</p>
-<a class="btn" href="#">View</a>
+<p>🔮 Blue magic mushroom from my world. Calm, deep and mysterious.</p>
+<a class="btn" href="#">✨ View ✨</a>
 </div>
 <div class="card">
 <img src="mycell.jpg">
 <h2>MYCELL</h2>
-<p>Mycelium network, the brain of the forest.</p>
-<a class="btn" href="#">View</a>
+<p>🌿 Mycelium network, the brain of the forest. It whispers to all shrooms.</p>
+<a class="btn" href="#">✨ View ✨</a>
 </div>
 <div class="card">
 <img src="lumi.jpg">
 <h2>LUMI</h2>
-<p>Glowing mushroom, light in the dark.</p>
-<a class="btn" href="#">View</a>
+<p>💡 Glowing mushroom, light in the dark. A little star on the ground.</p>
+<a class="btn" href="#">✨ View ✨</a>
 </div>
 <div class="card">
 <img src="rot.jpg">
 <h2>ROT</h2>
-<p>Dark mushroom, beauty in decay.</p>
-<a class="btn" href="#">View</a>
+<p>🌑 Dark mushroom, beauty in decay. Even shadows bloom here.</p>
+<a class="btn" href="#">✨ View ✨</a>
 </div>
 </div>
-<footer>© 2026 MUSH WORLD</footer>
+<footer>© 2026 MUSH WORLD 🍄👻✨</footer>
 </body>
 </html>
